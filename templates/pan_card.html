@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAN Application Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f4f4;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border: 2px solid #000;
+    }
+
+    h1, h2, h3 {
+      text-align: center;
+      margin: 5px;
+    }
+
+    .small-text {
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .photo-box {
+      width: 130px;
+      height: 160px;
+      border: 1px solid #000;
+      text-align: center;
+      font-size: 12px;
+      padding-top: 10px;
+    }
+
+    .top-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    table, th, td {
+      border: 1px solid #000;
+    }
+
+    th, td {
+      padding: 8px;
+      font-size: 14px;
+      vertical-align: top;
+    }
+
+    .section-title {
+      background: #ddd;
+      font-weight: bold;
+      padding: 8px;
+      margin-top: 15px;
+      border: 1px solid #000;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="email"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 6px;
+      box-sizing: border-box;
+      border: 1px solid #666;
+      margin-top: 4px;
+    }
+
+    .inline {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .inline label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .signature-box {
+      height: 70px;
+      border: 1px solid #000;
+      margin-top: 10px;
+    }
+
+    .declaration {
+      margin-top: 15px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="top-section">
+    <div class="photo-box">
+      Affix Recent<br>Passport Size<br>Photograph
+    </div>
+
+    <div>
+      <h2>Form No. 49A</h2>
+      <h3>Application for Allotment of Permanent Account Number</h3>
+      <p class="small-text">
+        [In the case of Indian Citizens/Indian Companies/Entities incorporated in India]
+      </p>
+      <p class="small-text">
+        Under section 139A of the Income Tax Act, 1961
+      </p>
+    </div>
+
+    <div class="photo-box">
+      Affix Recent<br>Passport Size<br>Photograph
+    </div>
+  </div>
+
+  <div class="section-title">Assessing Officer (AO Code)</div>
+
+  <table>
+    <tr>
+      <th>Area Code</th>
+      <th>AO Type</th>
+      <th>Range Code</th>
+      <th>AO No.</th>
+    </tr>
+    <tr>
+      <td><input type="text"></td>
+      <td><input type="text"></td>
+      <td><input type="text"></td>
+      <td><input type="text"></td>
+    </tr>
+  </table>
+
+  <p>
+    Sir,<br>
+    I/We hereby request that a permanent account number be allotted to me/us.
+  </p>
+
+  <div class="section-title">1. Full Name</div>
+
+  <div class="inline">
+    <label><input type="checkbox"> Shri</label>
+    <label><input type="checkbox"> Smt.</label>
+    <label><input type="checkbox"> Kumari</label>
+    <label><input type="checkbox"> M/s</label>
+  </div>
+
+  <label>Last Name / Surname</label>
+  <input type="text">
+
+  <label>First Name</label>
+  <input type="text">
+
+  <label>Middle Name</label>
+  <input type="text">
+
+  <div class="section-title">2. Name to be Printed on PAN Card</div>
+  <input type="text">
+
+  <div class="section-title">3. Have you ever been known by any other name?</div>
+
+  <div class="inline">
+    <label><input type="radio" name="othername"> Yes</label>
+    <label><input type="radio" name="othername"> No</label>
+  </div>
+
+  <label>Other Last Name / Surname</label>
+  <input type="text">
+
+  <label>Other First Name</label>
+  <input type="text">
+
+  <label>Other Middle Name</label>
+  <input type="text">
+
+  <div class="section-title">4. Gender</div>
+
+  <div class="inline">
+    <label><input type="radio" name="gender"> Male</label>
+    <label><input type="radio" name="gender"> Female</label>
+    <label><input type="radio" name="gender"> Transgender</label>
+  </div>
+
+  <div class="section-title">5. Date of Birth / Incorporation / Agreement / Partnership / Trust Deed</div>
+
+  <input type="date">
+
+  <div class="section-title">6. Father's Name</div>
+
+  <label>Last Name / Surname</label>
+  <input type="text">
+
+  <label>First Name</label>
+  <input type="text">
+
+  <label>Middle Name</label>
+  <input type="text">
+
+  <div class="section-title">7. Address</div>
+
+  <h4>Residence Address</h4>
+
+  <label>Flat / Room / Door / Block No.</label>
+  <input type="text">
+
+  <label>Name of Premises / Building / Village</label>
+  <input type="text">
+
+  <label>Road / Street / Lane / Post Office</label>
+  <input type="text">
+
+  <label>Area / Locality / Taluka / Sub Division</label>
+  <input type="text">
+
+  <label>Town / City / District</label>
+  <input type="text">
+
+  <div class="inline">
+    <div style="flex:1;">
+      <label>State / Union Territory</label>
+      <input type="text">
+    </div>
+
+    <div style="flex:1;">
+      <label>Pincode / Zip code</label>
+      <input type="number">
+    </div>
+
+    <div style="flex:1;">
+      <label>Country</label>
+      <input type="text">
+    </div>
+  </div>
+
+  <h4>Office Address</h4>
+
+  <label>Name of Office</label>
+  <input type="text">
+
+  <label>Flat / Room / Door / Block No.</label>
+  <input type="text">
+
+  <label>Name of Premises / Building / Village</label>
+  <input type="text">
+
+  <label>Road / Street / Lane / Post Office</label>
+  <input type="text">
+
+  <label>Area / Locality / Taluka / Sub Division</label>
+  <input type="text">
+
+  <label>Town / City / District</label>
+  <input type="text">
+
+  <div class="inline">
+    <div style="flex:1;">
+      <label>State / Union Territory</label>
+      <input type="text">
+    </div>
+
+    <div style="flex:1;">
+      <label>Pincode / Zip code</label>
+      <input type="number">
+    </div>
+
+    <div style="flex:1;">
+      <label>Country</label>
+      <input type="text">
+    </div>
+  </div>
+
+  <div class="section-title">8. Address for Communication</div>
+
+  <div class="inline">
+    <label><input type="radio" name="communication"> Residence</label>
+    <label><input type="radio" name="communication"> Office</label>
+  </div>
+
+  <div class="section-title">9. Telephone Number & Email ID</div>
+
+  <div class="inline">
+    <div style="flex:1;">
+      <label>STD Code</label>
+      <input type="text">
+    </div>
+
+    <div style="flex:2;">
+      <label>Telephone / Mobile Number</label>
+      <input type="text">
+    </div>
+  </div>
+
+  <label>Email ID</label>
+  <input type="email">
+
+  <div class="section-title">10. Status of Applicant</div>
+
+  <select>
+    <option>Individual</option>
+    <option>Company</option>
+    <option>Partnership Firm</option>
+    <option>HUF</option>
+    <option>Trust</option>
+    <option>Association of Persons</option>
+  </select>
+
+  <div class="section-title">11. Aadhaar Number</div>
+  <input type="text">
+
+  <div class="section-title">12. Source of Income</div>
+
+  <div class="inline">
+    <label><input type="checkbox"> Salary</label>
+    <label><input type="checkbox"> Business / Profession</label>
+    <label><input type="checkbox"> Capital Gains</label>
+    <label><input type="checkbox"> Income from Other Sources</label>
+    <label><input type="checkbox"> No Income</label>
+  </div>
+
+  <div class="section-title">13. Representative Assessee</div>
+
+  <label>Representative Name</label>
+  <input type="text">
+
+  <label>Representative Address</label>
+  <textarea rows="4"></textarea>
+
+  <div class="section-title">14. Documents Submitted as Proof</div>
+
+  <div class="inline">
+    <label><input type="checkbox"> Aadhaar Card</label>
+    <label><input type="checkbox"> Passport</label>
+    <label><input type="checkbox"> Driving Licence</label>
+    <label><input type="checkbox"> Voter ID</label>
+    <label><input type="checkbox"> Birth Certificate</label>
+    <label><input type="checkbox"> Electricity Bill</label>
+  </div>
+
+  <div class="section-title">15. Declaration</div>
+
+  <div class="declaration">
+    I declare that the information given in this application is true and correct.
+  </div>
+
+  <div class="inline">
+    <div style="flex:1;">
+      <label>Place</label>
+      <input type="text">
+    </div>
+
+    <div style="flex:1;">
+      <label>Date</label>
+      <input type="date">
+    </div>
+  </div>
+
+  <label>Applicant Signature / Left Thumb Impression</label>
+  <div class="signature-box"></div>
+
+  <button type="submit">Submit Application</button>
+
+</div>
+
+</body>
+</html>

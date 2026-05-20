@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Extracted Details</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Extracted Details</h1>
+
+        <p><b>Name:</b> {{ data.name }}</p>
+
+        <p><b>DOB:</b> {{ data.dob }}</p>
+
+        <p><b>Gender:</b> {{ data.gender }}</p>
+
+        <p><b>Aadhaar:</b> {{ data.aadhaar }}</p>
+
+    </div>
+
+</body>
+
+</html>

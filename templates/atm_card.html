@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        SBI NRE/FCNR Account Opening Form
+    </title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#f2f2f2;
+            margin:20px;
+        }
+
+        .container{
+            width:900px;
+            margin:auto;
+            background:white;
+            padding:20px;
+            border:1px solid #000;
+        }
+
+        .header{
+            background:#0072bc;
+            color:white;
+            padding:15px;
+            text-align:center;
+        }
+
+        .header h1{
+            margin:0;
+            font-size:32px;
+        }
+
+        .header h2{
+            margin:5px 0;
+        }
+
+        .header h3{
+            margin-top:10px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        td, th{
+            border:1px solid #000;
+            padding:8px;
+            vertical-align:top;
+            font-size:14px;
+        }
+
+        .section-title{
+            background:#d9d9d9;
+            font-weight:bold;
+            text-align:center;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select{
+            width:100%;
+            border:none;
+            border-bottom:1px solid #000;
+            outline:none;
+            font-size:14px;
+            padding:6px;
+            box-sizing:border-box;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus{
+            border:2px solid #0072bc;
+            background:#eef7ff;
+        }
+
+        .checkbox-group{
+            display:flex;
+            flex-wrap:wrap;
+            gap:20px;
+        }
+
+        .center{
+            text-align:center;
+        }
+
+        .submit-btn{
+            margin-top:20px;
+            padding:10px 20px;
+            background:#0072bc;
+            color:white;
+            border:none;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        .submit-btn:hover{
+            background:#005999;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<form action="/generate_pdf" method="POST">
+
+<input type="hidden" name="form_type" value="account">
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>
+            State Bank of India
+        </h1>
+
+        <h2>
+            With you - all the way
+        </h2>
+
+        <h3>
+            NRE/FCNR ACCOUNT OPENING FORM
+        </h3>
+
+    </div>
+
+    <!-- ACCOUNT NUMBER -->
+
+    <table>
+
+        <tr>
+            <td width="30%">
+                Account / Customer No.
+            </td>
+            <td>
+                <input type="text"
+                       name="account_no"
+                       value="{{ data.account_no or '' }}"
+                       placeholder="Enter Account Number">
+            </td>
+        </tr>
+
+    </table>
+
+    <!-- CUSTOMER INFORMATION -->
+
+    <table>
+
+        <tr>
+            <td class="section-title" width="15%">
+                I
+            </td>
+            <td class="section-title">
+                CUSTOMER INFORMATION
+            </td>
+        </tr>
+
+        <tr>
+            <td>Name of Branch</td>
+            <td>
+                <input type="text" name="branch" value="{{ data.branch or '' }}" placeholder="Enter Branch Name">
+            </td>
+        </tr>
+
+        <tr>
+            <td>1st Applicant</td>
+            <td>
+                <input type="text" name="name" value="{{ data.name or '' }}" placeholder="Full Name" required>
+            </td>
+        </tr>
+
+        <tr>
+            <td>2nd Applicant</td>
+            <td>
+                <input type="text" name="second_applicant" value="{{ data.second_applicant or '' }}" placeholder="Second Applicant Name">
+            </td>
+        </tr>
+
+        <tr>
+            <td>3rd Applicant</td>
+            <td>
+                <input type="text" name="third_applicant" value="{{ data.third_applicant or '' }}" placeholder="Third Applicant Name">
+            </td>
+        </tr>
+
+        <tr>
+            <td>Date of Birth</td>
+            <td>
+                <input type="text" name="dob" value="{{ data.dob or '' }}" placeholder="DD/MM/YYYY" required>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Gender</td>
+            <td>
+                <input type="text" name="gender" value="{{ data.gender or '' }}" placeholder="Gender">
+            </td>
+        </tr>
+
+        <tr>
+            <td>Aadhaar Number</td>
+            <td>
+                <input type="text" name="aadhaar" value="{{ data.aadhaar or '' }}" placeholder="Enter Aadhaar Number" required>
+            </td>
+        </tr>
+
+        <tr>
+            <td>PAN / GIR No.</td>
+            <td>
+                <input type="text" name="pan" value="{{ data.pan or '' }}" placeholder="Enter PAN Number" required>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Overseas Address</td>
+            <td>
+                <textarea rows="3" name="overseas_address" placeholder="Enter Overseas Address">
+                    {{ data.overseas_address or data.address or data.indian_address or '' }}
+                </textarea>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Indian Address</td>
+            <td>
+                <textarea rows="3" name="indian_address" placeholder="Enter Indian Address">
+                    {{ data.indian_address or data.address or data.overseas_address or '' }}
+                </textarea>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Telephone</td>
+            <td>
+                <input type="text" name="telephone" value="{{ data.telephone or data.mobile or '' }}" placeholder="Enter Mobile Number" required>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Email ID</td>
+            <td>
+                <input type="email" name="email" value="{{ data.email or '' }}" placeholder="Enter Email Address" required>
+            </td>
+        </tr>
+
+    </table>
+
+    <!-- ACCOUNT DETAILS -->
+    <table>
+
+        <tr>
+            <td class="section-title" width="15%">II</td>
+            <td class="section-title">ACCOUNT DETAILS</td>
+        </tr>
+
+        <tr>
+            <td colspan="2">
+                <div class="checkbox-group">
+
+                    <label>
+                        <input type="checkbox" name="saving_account" value="Yes" checked>
+                        Non-Resident Savings Bank A/c
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="reinvestment_plan" value="Yes">
+                        Reinvestment Plan Deposit A/c
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="term_deposit" value="Yes">
+                        Rupee Term Deposit A/c
+                    </label>
+
+                </div>
+            </td>
+        </tr>
+
+    </table>
+
+    <!-- MODE OF OPERATION -->
+    <table>
+
+        <tr>
+            <td class="section-title" width="15%">III</td>
+            <td class="section-title">MODE OF OPERATION</td>
+        </tr>
+
+        <tr>
+            <td colspan="2">
+                <div class="checkbox-group">
+
+                    <label>
+                        <input type="checkbox" name="single" value="Yes" checked>
+                        Single
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="either_survivor" value="Yes">
+                        Either or Survivor
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="both_survivor" value="Yes">
+                        Both or Survivor
+                    </label>
+
+                </div>
+            </td>
+        </tr>
+
+    </table>
+
+    <!-- REMITTANCE DETAILS -->
+    <table>
+
+        <tr>
+            <td class="section-title" width="15%">IV</td>
+            <td class="section-title">DETAILS OF REMITTANCES</td>
+        </tr>
+
+        <tr>
+            <td>Cheque / Demand Draft No.</td>
+            <td><input type="text" name="cheque_no" value="{{ data.cheque_no or '' }}"></td>
+        </tr>
+
+        <tr>
+            <td>Wire Transfer No.</td>
+            <td><input type="text" name="wire_transfer" value="{{ data.wire_transfer or '' }}"></td>
+        </tr>
+
+        <tr>
+            <td>Name & Address of Remitting Bank</td>
+            <td>
+                <textarea name="remitting_bank">
+                    {{ data.remitting_bank or data.branch or '' }}
+                </textarea>
+            </td>
+        </tr>
+
+    </table>
+
+    <!-- ADDITIONAL DETAILS -->
+    <table>
+
+        <tr>
+            <td class="section-title" width="15%">V</td>
+            <td class="section-title">ADDITIONAL PERSONAL DETAILS</td>
+        </tr>
+
+        <tr>
+            <td>Occupation</td>
+            <td><input type="text" name="occupation" value="{{ data.occupation or '' }}"></td>
+        </tr>
+
+        <tr>
+            <td>Nationality</td>
+            <td><input type="text" name="nationality" value="{{ data.nationality or 'Indian' }}"></td>
+        </tr>
+
+        <tr>
+            <td>Marital Status</td>
+            <td>
+                <select name="marital_status">
+                    <option value="Single" {% if data.marital_status == "Single" %}selected{% endif %}>Single</option>
+                    <option value="Married" {% if data.marital_status == "Married" %}selected{% endif %}>Married</option>
+                </select>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Father Name</td>
+            <td><input type="text" name="father_name" value="{{ data.father_name or '' }}"></td>
+        </tr>
+
+    </table>
+
+    <p>Please verify all details before generating PDF.</p>
+
+    <div class="center">
+        <button type="submit" class="submit-btn">Generate PDF</button>
+    </div>
+
+</div>
+
+</form>
+
+</body>
+</html>

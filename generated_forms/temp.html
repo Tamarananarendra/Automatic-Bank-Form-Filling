@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBI NRE/FCNR Account Opening Form</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#f2f2f2;
+            margin:20px;
+        }
+
+        .container{
+            width:900px;
+            margin:auto;
+            background:white;
+            padding:20px;
+            border:1px solid #000;
+        }
+
+        .header{
+            background:#0072bc;
+            color:white;
+            padding:15px;
+            text-align:center;
+        }
+
+        .header h1{
+            margin:0;
+            font-size:32px;
+        }
+
+        .header h3{
+            margin-top:10px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        td, th{
+            border:1px solid #000;
+            padding:8px;
+            vertical-align:top;
+            font-size:14px;
+        }
+
+        .section-title{
+            background:#d9d9d9;
+            font-weight:bold;
+            text-align:center;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        textarea{
+            width:100%;
+            border:none;
+            border-bottom:1px solid #000;
+            outline:none;
+            font-size:14px;
+            padding:4px;
+            box-sizing:border-box;
+        }
+
+        .checkbox-group{
+            display:flex;
+            flex-wrap:wrap;
+            gap:20px;
+        }
+
+        .center{
+            text-align:center;
+        }
+
+        .submit-btn{
+            margin-top:20px;
+            padding:10px 20px;
+            background:#0072bc;
+            color:white;
+            border:none;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<form action="/generate_pdf"
+      method="POST">
+
+    <input type="hidden"
+           name="form_type"
+           value="account">
+
+<div class="container">
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <h1>State Bank of India</h1>
+
+        <h2>With you - all the way</h2>
+
+        <h3>NRE/FCNR ACCOUNT OPENING FORM</h3>
+
+    </div>
+
+    <!-- Account Number -->
+
+    <table>
+
+        <tr>
+            <td width="30%">
+                Account / Customer No.
+            </td>
+
+            <td>
+                <input type="text"
+                       name="account_no"
+                       value="">
+            </td>
+        </tr>
+
+    </table>
+
+    <!-- Section I -->
+
+    <table>
+
+        <tr>
+            <td class="section-title" width="15%">
+                I
+            </td>
+
+            <td class="section-title">
+                CUSTOMER INFORMATION
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                Name of Branch
+            </td>
+
+            <td>
+                <input type="text"
+                       name="branch"
+                       value="">
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                1st Applicant
+            </td>
+
+            <td>
+                <input type="text"
+                       name="name"
+                       placeholder="Full Name"
+                       value="Huza tua">
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                2nd Applicant
+            </td>
+
+            <td>
+                <input type="text"
+                       name="second_applicant"
+                       value="">
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                3rd Applicant
+            </td>
+
+            <td>
+                <input type="text"
+                       name="third_applicant"
+                       value="">
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                Date of Birth
+            </td>
+
+            <td>
+                <input type="date"
+                       name="dob"
+                       value="">
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                Gender
+            </td>
+
+            <td>
+                <input type="text"
+                       name="gender"
+                       value="Male">
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                Aadhaar Number
+            </td>
+
+            <td>
+                <input type="text"
+                       name="aadhaar"
+                       value="123456789012">
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                PAN / GIR No.
+            </td>
+
+            <td>
+                <input type="text"
+                       name="pan"
+                       value="">
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                Overseas Address
+            </td>
+
+            <td>
+                <textarea rows="3"
+                          name="overseas_address"></textarea>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                Indian Address
+            </td>
+
+            <td>
+                <textarea rows="3"
+                          name="indian_address"></textarea>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                Telephone
+            </td>
+
+            <td>
+                <input type="text"
+                       name="telephone"
+                       value="">
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                Email ID
+            </td>
+
+            <td>
+                <input type="text"
+                       name="email"
+                       value="">
+            </td>
+        </tr>
+
+    </table>
+
+    <!-- Section II -->
+
+    <table>
+
+        <tr>
+            <td class="section-title" width="15%">
+                II
+            </td>
+
+            <td class="section-title">
+                ACCOUNT DETAILS
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="2">
+
+                <div class="checkbox-group">
+
+                    <label>
+                        <input type="checkbox" name="saving_account">
+                        Non-Resident (External) Savings Bank A/c
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="reinvestment_plan">
+                        Non-Resident (External) Reinvestment Plan Deposit A/c
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="term_deposit">
+                        Non-Resident (External) Rupee Term Deposit A/c
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="fcnr_reinvestment">
+                        F.C.N.R Reinvestment Plan Deposit A/c
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="foreign_currency">
+                        Foreign Currency (Non-Resident) Term Deposit A/c
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="current_account">
+                        Non-Resident (External) Current A/c
+                    </label>
+
+                </div>
+
+            </td>
+        </tr>
+
+    </table>
+
+    <!-- Section III -->
+
+    <table>
+
+        <tr>
+            <td class="section-title" width="15%">
+                III
+            </td>
+
+            <td class="section-title">
+                MODE OF OPERATION
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="2">
+
+                <div class="checkbox-group">
+
+                    <label>
+                        <input type="checkbox" name="single">
+                        Single
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="either_survivor">
+                        Either or Survivor
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="both_survivor">
+                        Both or Survivor
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="later_survivor">
+                        Later or Survivor
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="former_survivor">
+                        Former or Survivor
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="other">
+                        Other
+                    </label>
+
+                </div>
+
+            </td>
+        </tr>
+
+    </table>
+
+    <!-- Section IV -->
+
+    <table>
+
+        <tr>
+            <td class="section-title" width="15%">
+                IV
+            </td>
+
+            <td class="section-title">
+                DETAILS OF REMITTANCES
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                Cheque / Demand Draft No.
+            </td>
+
+            <td>
+                <input type="text"
+                       name="cheque_no"
+                       value="">
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                Wire Transfer No.
+            </td>
+
+            <td>
+                <input type="text"
+                       name="wire_transfer"
+                       value="">
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                Name & Address of Remitting Bank
+            </td>
+
+            <td>
+                <textarea rows="3"
+                          name="remitting_bank"></textarea>
+            </td>
+        </tr>
+
+    </table>
+
+    <!-- Generate PDF Button -->
+
+    <div class="center">
+
+        <button type="submit"
+                class="submit-btn">
+
+            Generate PDF
+
+        </button>
+
+    </div>
+
+</div>
+
+</form>
+
+</body>
+</html>

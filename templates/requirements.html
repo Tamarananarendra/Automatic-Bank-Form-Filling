@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Upload Documents</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+
+            font-family:Arial, sans-serif;
+
+            background:url("https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=1400&q=80");
+
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+
+            min-height:100vh;
+
+            padding:40px;
+        }
+
+        body::before{
+
+            content:"";
+
+            position:fixed;
+
+            top:0;
+            left:0;
+
+            width:100%;
+            height:100%;
+
+            background:rgba(0,30,60,0.55);
+
+            z-index:-1;
+        }
+
+        .container{
+
+            max-width:800px;
+
+            margin:auto;
+
+            background:rgba(255,255,255,0.96);
+
+            padding:35px;
+
+            border-radius:12px;
+
+            box-shadow:0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        h1{
+
+            text-align:center;
+
+            color:#0d47a1;
+
+            margin-bottom:30px;
+        }
+
+        .form-group{
+
+            margin-bottom:22px;
+        }
+
+        label{
+
+            display:block;
+
+            margin-bottom:8px;
+
+            font-weight:bold;
+
+            color:#222;
+        }
+
+        input[type="file"],
+        input[type="text"],
+        input[type="email"]{
+
+            width:100%;
+
+            padding:11px;
+
+            border:1px solid #ccc;
+
+            border-radius:6px;
+
+            font-size:14px;
+        }
+
+        input:focus{
+
+            outline:none;
+
+            border-color:#1976d2;
+
+            box-shadow:0 0 5px rgba(25,118,210,0.4);
+        }
+
+        .note{
+
+            font-size:12px;
+
+            color:#666;
+
+            margin-top:5px;
+        }
+
+        button{
+
+            width:100%;
+
+            padding:12px;
+
+            background:#1976d2;
+
+            color:white;
+
+            border:none;
+
+            border-radius:6px;
+
+            font-size:16px;
+
+            cursor:pointer;
+
+            transition:0.3s;
+
+            margin-top:20px;
+        }
+
+        button:hover{
+
+            background:#0d47a1;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ================= HEADING ================= -->
+
+    {% if form_type == "account" %}
+
+        <h1>Bank Account Opening Documents</h1>
+
+    {% elif form_type == "atm" %}
+
+        <h1>ATM / Debit Card Documents</h1>
+
+    {% elif form_type == "pan" %}
+
+        <h1>PAN Card Documents</h1>
+
+    {% else %}
+
+        <h1>Upload Documents</h1>
+
+    {% endif %}
+
+    <!-- ================= FORM ================= -->
+
+    <form action="/upload"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <!-- HIDDEN FORM TYPE -->
+
+        <input type="hidden"
+               name="form_type"
+               value="{{ form_type }}">
+
+        <!-- ================================================= -->
+        <!-- ACCOUNT OPENING FORM -->
+        <!-- ================================================= -->
+
+        {% if form_type == "account" %}
+
+            <div class="form-group">
+
+                <label>Aadhaar Card</label>
+
+                <input type="file"
+                       name="aadhaar"
+                       accept=".jpg,.jpeg,.png,.pdf"
+                       required>
+
+                <div class="note">
+                    Allowed Formats: JPG, JPEG, PNG, PDF
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Voter ID</label>
+
+                <input type="file"
+                       name="voter"
+                       accept=".jpg,.jpeg,.png,.pdf"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>PAN Card</label>
+
+                <input type="file"
+                       name="pan"
+                       accept=".jpg,.jpeg,.png,.pdf"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Passport Size Photo</label>
+
+                <input type="file"
+                       name="photo"
+                       accept=".jpg,.jpeg,.png"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Signature</label>
+
+                <input type="file"
+                       name="signature"
+                       accept=".jpg,.jpeg,.png"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Mobile Number</label>
+
+                <input type="text"
+                       name="mobile_number"
+                       placeholder="Enter Mobile Number"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Email ID</label>
+
+                <input type="email"
+                       name="email_id"
+                       placeholder="Enter Email ID"
+                       required>
+
+            </div>
+
+        {% endif %}
+
+        <!-- ================================================= -->
+        <!-- ATM CARD FORM -->
+        <!-- ================================================= -->
+
+        {% if form_type == "atm" %}
+
+            <div class="form-group">
+
+                <label>Bank Passbook</label>
+
+                <input type="file"
+                       name="passbook"
+                       accept=".jpg,.jpeg,.png,.pdf"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Aadhaar Card</label>
+
+                <input type="file"
+                       name="aadhaar"
+                       accept=".jpg,.jpeg,.png,.pdf"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>PAN Card</label>
+
+                <input type="file"
+                       name="pan"
+                       accept=".jpg,.jpeg,.png,.pdf"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Passport Size Photo</label>
+
+                <input type="file"
+                       name="photo"
+                       accept=".jpg,.jpeg,.png"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Registered Mobile Number</label>
+
+                <input type="text"
+                       name="registered_mobile_number"
+                       placeholder="Enter Registered Mobile Number"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Bank Account Number</label>
+
+                <input type="text"
+                       name="bank_account_number"
+                       placeholder="Enter Bank Account Number"
+                       required>
+
+            </div>
+
+        {% endif %}
+
+        <!-- ================================================= -->
+        <!-- PAN CARD FORM -->
+        <!-- ================================================= -->
+
+        {% if form_type == "pan" %}
+
+            <div class="form-group">
+
+                <label>Aadhaar Card</label>
+
+                <input type="file"
+                       name="aadhaar"
+                       accept=".jpg,.jpeg,.png,.pdf"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Birth Certificate / 10th Certificate</label>
+
+                <input type="file"
+                       name="certificate"
+                       accept=".jpg,.jpeg,.png,.pdf"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Passport Size Photo</label>
+
+                <input type="file"
+                       name="photo"
+                       accept=".jpg,.jpeg,.png"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Signature</label>
+
+                <input type="file"
+                       name="signature"
+                       accept=".jpg,.jpeg,.png"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Mobile Number</label>
+
+                <input type="text"
+                       name="mobile_number"
+                       placeholder="Enter Mobile Number"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Email ID</label>
+
+                <input type="email"
+                       name="email_id"
+                       placeholder="Enter Email ID"
+                       required>
+
+            </div>
+
+        {% endif %}
+
+        <!-- ================= SUBMIT BUTTON ================= -->
+
+        <button type="submit">
+
+            Upload Documents
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>
